@@ -1,0 +1,211 @@
+{
+  "name": "conch_lung_database_concepts",
+  "version": "0.1.0",
+  "description": "CONCH concept vocabulary for Stage 1 lung WSI database construction. These are not LLM prompts and are not diagnostic evidence; they provide relative concept relevance for candidate ROI retrieval. The internal class fat_soft_tissue is reported as adipose_soft_tissue and used only as benign/background context.",
+  "class_order": [
+    "tumor_epithelial",
+    "tumor_associated_stroma",
+    "normal_lung",
+    "stroma_fibrosis",
+    "inflammation",
+    "necrosis",
+    "blood_hemorrhage",
+    "fat_soft_tissue",
+    "background_artifact"
+  ],
+  "concept_groups": {
+    "tumor_related_concepts": [
+      "tumor_epithelial",
+      "tumor_associated_stroma"
+    ],
+    "microenvironment_concepts": [
+      "stroma_fibrosis",
+      "inflammation",
+      "necrosis",
+      "blood_hemorrhage"
+    ],
+    "benign_background_concepts": [
+      "normal_lung",
+      "fat_soft_tissue"
+    ],
+    "artifact_concepts": [
+      "background_artifact"
+    ]
+  },
+  "classnames": {
+    "tumor_epithelial": [
+      "densely cellular malignant epithelial tumor",
+      "carcinoma tissue with high nuclear density",
+      "basophilic hyperchromatic tumor cell nests",
+      "purple tumor cell clusters in H&E",
+      "invasive carcinoma nests",
+      "acinar or papillary adenocarcinoma glands",
+      "solid nests of carcinoma cells",
+      "infiltrating tumor cell sheets"
+    ],
+    "tumor_associated_stroma": [
+      "desmoplastic stroma between tumor cell nests",
+      "intratumoral reactive stroma surrounding carcinoma",
+      "tumor-associated stroma with cancer-associated fibroblasts",
+      "myxoid tumor stroma containing scattered carcinoma cells",
+      "keloid-like collagen of desmoplastic reaction around tumor",
+      "fibroblastic reactive stroma within the tumor area"
+    ],
+    "normal_lung": [
+      "benign alveolated lung parenchyma",
+      "normal lung tissue with open alveolar spaces",
+      "pink eosinophilic benign lung tissue"
+    ],
+    "stroma_fibrosis": [
+      "pale fibrous stroma",
+      "collagenous connective tissue",
+      "bland peritumoral fibrous tissue",
+      "dense hypocellular collagen fibrosis"
+    ],
+    "inflammation": [
+      "dense inflammatory cells",
+      "lymphocytic infiltrate"
+    ],
+    "necrosis": [
+      "necrotic debris",
+      "acellular eosinophilic necrosis"
+    ],
+    "blood_hemorrhage": [
+      "red blood cells",
+      "hemorrhage"
+    ],
+    "fat_soft_tissue": [
+      "adipose tissue",
+      "adipose and soft tissue context",
+      "benign peritumoral soft tissue context"
+    ],
+    "background_artifact": [
+      "empty glass slide",
+      "no tissue background"
+    ]
+  },
+  "templates": [
+    "CLASSNAME.",
+    "a photomicrograph showing CLASSNAME.",
+    "a photomicrograph of CLASSNAME.",
+    "an image of CLASSNAME.",
+    "an image showing CLASSNAME.",
+    "CLASSNAME is shown.",
+    "this is CLASSNAME.",
+    "there is CLASSNAME.",
+    "presence of CLASSNAME.",
+    "CLASSNAME is present.",
+    "an H&E stained image of CLASSNAME.",
+    "an H&E stained image showing CLASSNAME.",
+    "histopathology image of CLASSNAME.",
+    "histopathology image showing CLASSNAME.",
+    "a low magnification histopathology image of CLASSNAME.",
+    "a 10x H&E whole-slide tile showing CLASSNAME."
+  ],
+  "tumor_likeness_positive_classes": [
+    "tumor_epithelial",
+    "tumor_associated_stroma",
+    "necrosis"
+  ],
+  "tumor_likeness_negative_classes": [
+    "normal_lung",
+    "fat_soft_tissue",
+    "background_artifact"
+  ],
+  "candidate_roi_positive_classes": [
+    "tumor_epithelial",
+    "tumor_associated_stroma",
+    "stroma_fibrosis",
+    "inflammation",
+    "necrosis",
+    "blood_hemorrhage"
+  ],
+  "artifact_classes": [
+    "background_artifact"
+  ],
+  "corrected_selector_positive_classes": [
+    "tumor_epithelial",
+    "tumor_associated_stroma"
+  ],
+  "corrected_selector_negative_classes": [
+    "normal_lung",
+    "fat_soft_tissue",
+    "background_artifact"
+  ],
+  "morphology_groups": {
+    "morph_keratinizing_architecture": {
+      "positive_prompts": [
+        "a histopathology image showing keratin pearls within malignant tumor nests",
+        "concentric laminated keratinization in a malignant epithelial tumor",
+        "keratinizing malignant tumor nests with dense eosinophilic keratin",
+        "a dyskeratotic malignant epithelial tumor region"
+      ],
+      "confounder_prompts": [
+        "tumor necrosis with eosinophilic cellular debris",
+        "a nonkeratinizing malignant epithelial tumor",
+        "a gland-forming malignant epithelial tumor",
+        "dense fibrotic stroma",
+        "inflammatory tissue",
+        "benign lung parenchyma"
+      ]
+    },
+    "morph_malignant_glandular_acinar_architecture": {
+      "positive_prompts": [
+        "malignant epithelial cells forming glandular structures",
+        "acinar architecture in a malignant epithelial tumor",
+        "malignant gland formation with recognizable luminal spaces",
+        "a gland-forming carcinoma in lung tissue"
+      ],
+      "confounder_prompts": [
+        "normal lung alveolar spaces without malignant gland formation",
+        "tissue clefts without true glandular differentiation",
+        "solid non-gland-forming malignant tumor",
+        "keratinizing malignant epithelial tumor",
+        "fibrotic or inflammatory tissue"
+      ]
+    },
+    "morph_papillary_architecture": {
+      "positive_prompts": [
+        "malignant papillary structures with fibrovascular cores",
+        "papillary architecture in a malignant epithelial tumor",
+        "complex malignant epithelial papillae"
+      ],
+      "confounder_prompts": [
+        "folded tissue fragments without true fibrovascular cores",
+        "floating detached tumor fragments",
+        "solid malignant epithelial tumor",
+        "acinar gland-forming tumor",
+        "benign lung parenchyma"
+      ]
+    },
+    "morph_lepidic_architecture": {
+      "positive_prompts": [
+        "atypical epithelial cells growing along pre-existing alveolar septa",
+        "lepidic tumor growth preserving the underlying alveolar architecture",
+        "malignant epithelial proliferation lining alveolar walls"
+      ],
+      "confounder_prompts": [
+        "normal alveolar lining without malignant epithelial proliferation",
+        "reactive pneumocyte hyperplasia",
+        "collapsed lung parenchyma",
+        "invasive solid malignant tumor",
+        "fibrotic lung tissue"
+      ]
+    },
+    "morph_small_blue_cell_high_grade_pattern": {
+      "positive_prompts": [
+        "a densely cellular malignant tumor composed of small blue cells",
+        "high-grade small-cell-like malignant tumor sheets",
+        "densely packed small hyperchromatic tumor cells with scant cytoplasm",
+        "small malignant cell nests associated with necrosis and nuclear debris"
+      ],
+      "confounder_prompts": [
+        "lymphocyte-rich inflammatory tissue",
+        "crushed tissue with processing artifact",
+        "basaloid non-small-cell carcinoma",
+        "large malignant epithelial tumor cells",
+        "benign lung parenchyma"
+      ]
+    }
+  }
+}

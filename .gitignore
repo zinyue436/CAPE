@@ -1,0 +1,39 @@
+# Local inputs, model assets and generated results
+/data/
+/checkpoints/
+/third_party/
+/outputs*/
+/logs/
+*.log
+*.pid
+
+# Local configuration and retained experiment files
+.local_archive/
+configs/*.local.yaml
+configs/*.local.yml
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python and build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+.venv/
+venv/
+
+# OS and editor artifacts
+.DS_Store
+._*
+.idea/
+.vscode/
+*.swp
+~$*

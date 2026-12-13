@@ -1,0 +1,34 @@
+case_id: DEMO_V2
+slide_id: DEMO_V2_SLIDE
+wsi_path: examples/nonexistent.svs
+output_dir: outputs
+mock_mode: true
+thumbnail_max_size: 1024
+
+stage1:
+  max_candidate_rois: 5
+  conch_candidate_pool_size: 16
+  patches_per_roi: 4
+  roi_magnification: 10.0
+  patch_magnification: 40.0
+  roi_level0_size: 2048
+  patch_level0_size: 512
+  concept_vocabulary_path: configs/conch_lung_database_concepts.json
+  representative_local_unit_policy: top_tissue
+
+stage2:
+  query: "What is the most likely lung tumor type/subtype on this slide: adenocarcinoma, squamous cell carcinoma, small cell carcinoma, or other? Base the answer on inspected tumor-rich regions and report supporting and contradicting morphology."
+  top_k_regions: 3
+  inspection_units_per_region: 3
+  optional_vlm_on_inspect: false
+  max_agent_steps: 8
+  max_diagnostic_passes: 3
+  max_steps_per_pass: 3
+  planner_mode: rule_only
+
+runtime:
+  wsi_backend: mock_grid
+  concept_scorer: mock
+  slide_registry_generator: mock
+  region_captioner: mock
+  fail_open: false

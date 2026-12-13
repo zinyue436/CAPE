@@ -1,0 +1,111 @@
+# Copy to configs/real.local.yaml and set your slide and model paths.
+# OPENAI_BASE_URL overrides the public endpoint default for both planner and VLM.
+case_id: SLIDE_001
+slide_id: SLIDE_001
+wsi_path: data/slides/slide_001.svs
+output_dir: outputs
+mock_mode: false
+thumbnail_max_size: 2048
+stage1:
+  max_candidate_rois: 5
+  roi_candidate_pool_size: 256
+  candidate_sampling_mode: adaptive_spatial
+  spatial_grid_samples_per_occupied_cell: 2
+  spatial_nms_distance_roi_size_ratio: 1.0
+  reserve_candidate_count: 4
+  reserve_concepts:
+  - necrosis
+  - inflammation
+  - blood_hemorrhage
+  - stroma_fibrosis
+  patches_per_roi: 4
+  roi_magnification: 10.0
+  patch_magnification: 40.0
+  roi_level0_size: 2048
+  patch_level0_size: 512
+  concept_vocabulary_path: configs/conch_lung_database_concepts.json
+  representative_local_unit_policy: top_tissue
+  morphology_augmentation:
+    enabled: true
+    concepts:
+    - morph_keratinizing_architecture
+    - morph_malignant_glandular_acinar_architecture
+    - morph_papillary_architecture
+    - morph_lepidic_architecture
+    - morph_small_blue_cell_high_grade_pattern
+    thresholds:
+      morph_keratinizing_architecture: 0.5
+      morph_malignant_glandular_acinar_architecture: 0.5
+      morph_papillary_architecture: 0.5
+      morph_lepidic_architecture: 0.5
+      morph_small_blue_cell_high_grade_pattern: 0.5
+    min_tissue_fraction: 0.5
+    min_quality_score: 0.5
+    min_tumor_likeness: 0.2
+    max_per_concept: 1
+    max_total_extra_rois: 3
+    spatial_nms_enabled: true
+    spatial_nms_iou_threshold: 0.3
+    audit_only_when_threshold_missing: true
+stage2:
+  query: 'What is the most likely lung tumor type/subtype on this slide: adenocarcinoma,
+    squamous cell carcinoma, small cell carcinoma, or other? Base the answer on inspected
+    tumor-rich regions and report supporting and contradicting morphology.'
+  top_k_regions: 3
+  inspection_units_per_region: 8
+  optional_vlm_on_inspect: true
+  query_time_global_visual: true
+  query_time_global_max_regions: 6
+  max_agent_steps: 9
+  max_diagnostic_passes: 3
+  max_steps_per_pass: 3
+  planner_mode: llm_guided
+  planner_model: qwen3-vl-plus
+  planner_api_key: null
+  planner_temperature: 0.0
+  planner_timeout: 60
+runtime:
+  wsi_backend: openslide_tiler
+  concept_scorer: conch
+  roi_selector: musk_conch
+  slide_registry_generator: vlm
+  region_captioner: vlm
+  cell_feature_extractor: none
+  fail_open: false
+  tile_read_mode: level0_resized
+  tile_overlap: 0
+  low_tile_size: 512
+  mid_tile_size: 512
+  high_tile_size: 512
+  min_tissue_ratio: 0.1
+  max_artifact_ratio: 1.0
+  save_tiles: false
+  conch:
+    model_name: conch_ViT-B-16
+    checkpoint_path: checkpoints/conch.bin
+    device: cuda:0
+    text_template: a histopathology region showing CLASSNAME
+    max_embedding_dims: 256
+  musk:
+    checkpoint_path: checkpoints/musk.safetensors
+    tokenizer_path: checkpoints/tokenizer.spm
+    source_root: third_party/MUSK
+    device: cuda:0
+    batch_size: 16
+  stardist:
+    model_name: 2D_versatile_he
+    downsample_factor: 2
+    gpu: 0
+  vlm:
+    model: qwen3-vl-plus
+    api_key: null
+    temperature: 0.2
+    max_image_side: null
+    image_format: jpeg
+    max_tokens: 1024
+    max_retries: 5
+    retry_sleep_seconds: 5.0
+    timeout: 300
+    max_concurrent_requests: 3
+    jpeg_quality: 90
+    global_montage_max_rois: 6

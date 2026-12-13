@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cape-wsi-agent"
+version = "0.1.0"
+description = "Two-stage whole-slide image analysis with a reusable spatial-semantic database and agentic search."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "pydantic>=2.0",
+  "pyyaml",
+  "pillow",
+  "numpy",
+  "pandas",
+]
+
+[project.optional-dependencies]
+api = ["openai>=1"]
+wsi = ["openslide-python"]
+real = [
+  "openai>=1",
+  "openslide-python",
+  "torch",
+  "torchvision",
+  "timm",
+  "transformers",
+  "sentencepiece",
+]
+cells = [
+  "stardist",
+  "csbdeep",
+  "scikit-image",
+  "tensorflow",
+]
+dev = ["pytest"]
+
+[project.scripts]
+cape = "lung_wsi_agent_v2.main:main"
+lung-wsi-agent-v2 = "lung_wsi_agent_v2.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["lung_wsi_agent_v2*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
