@@ -17,7 +17,7 @@ The demo uses synthetic inputs and runs on CPU without a slide, model weights, o
 
 ## Overview
 
-![Comparison of WSI question-answering approaches](assets/overview.png)
+![Overview of the CAPE framework](assets/overview.png)
 
 - **Stage 1 — Build a two-tier index.** CAPE captions a small set of primary regions and uses tissue-context and morphology priors to retain complementary regions in a searchable candidate bank without offline captions. Both tiers link to 20× crops and 40× patches.
 - **Stage 2 — Gather evidence for each question.** The agent browses the slide, searches both tiers, and inspects selected regions at higher magnification. It records supporting observations and their locations in the evidence bank. See the [method notes](docs/method.md).
